@@ -1,8 +1,8 @@
 # Bước 1 — Tổng quan Hệ thống, Actors, Use Cases & Ma trận Phân quyền (RBAC)
 
 - **Dự án**: `MockProject_Group7` — Hệ thống Quản lý Vận tải, Cho thuê xe & Kho bãi Trung chuyển
-- **Giai đoạn**: Phần 1 (Software Core) — Bước Lớn 1 (theo [Template2_RDS Document.docx](file:///D:/Ber/OJT-CPL/FinalProject/docs/99_Support_Documents/2_SWP391/Template2_RDS%20Document.docx))
-- **Tài liệu nguồn đối chiếu**: `docs/01_SRS/baseline/00_Overall_SRS.pdf` .. `08_Acceptance_and_Traceability.pdf`
+- **Giai đoạn**: Phần 1 (Software Core) — Tổng quan & Ma trận Phân quyền
+- **Tài liệu nguồn đối chiếu**: [00_Overall_SRS.pdf](../01_SRS/baseline/00_Overall_SRS.pdf) .. [08_Acceptance_and_Traceability.pdf](../01_SRS/baseline/08_Acceptance_and_Traceability.pdf)
 - **Stack Software**: Backend Python (`FastAPI`, `SQLAlchemy 2.0`, `Alembic`), Database `PostgreSQL`, Frontend `React + TypeScript`.
 
 ---
@@ -34,7 +34,7 @@ Hỗ trợ công ty tiếp nhận nhu cầu, lập/quản lý báo giá theo phi
 
 ## 2. Tác nhân Hệ thống (Actors — 7 Vai trò)
 
-Theo [Template2_RDS](file:///D:/Ber/OJT-CPL/FinalProject/docs/99_Support_Documents/2_SWP391/Template2_RDS%20Document.docx) (Mục I.1.1) và `00_Overall_SRS.pdf` (Mục 2):
+Theo [00_Overall_SRS.pdf](./baseline/00_Overall_SRS.pdf) (Mục 2):
 
 | # | Mã vai trò | Tên vai trò | Loại | Mô tả quyền & phạm vi nghiệp vụ trong hệ thống |
 |---|---|---|---|---|
@@ -197,17 +197,17 @@ Ký hiệu: **X** = Được phép thao tác đầy đủ trong phạm vi quy t�
 
 ---
 
-## 5. Chức năng Không giao diện (Non-UI Functions — `Template2_RDS` I.2.4)
+## 5. Chức năng Không giao diện (Non-UI Functions)
 
 | # | Mã / Nhóm | Chức năng hệ thống | Cơ chế thực thi & Quy tắc liên quan |
 |---|---|---|---|
 | 1 | `SYS-01` | Đánh giá hết hạn báo giá | Báo giá `SENT` có hiệu lực tới `23:59:59` ngày hết hạn theo `Asia/Ho_Chi_Minh`. Khi đọc hoặc chấp thuận/từ chối quá hạn, hệ thống tự đánh dấu/hiển thị `EXPIRED` và chặn thao tác (`BR-04`). |
-| 2 | `SYS-02` | Tính cờ quá hạn vận hành & thanh toán | Tính động theo đồng hồ hệ thống (`Asia/Ho_Chi_Minh`): vận tải/thuê xe quá giờ kết thúc mà chưa giao/trả bật cờ quá hạn (`TRN-05`, `RNT-04`); đơn chưa hủy có `current_date > payment_due_date` và `remaining > 0` bật cờ quá hạn thanh toán (`PAY-04`). |
-| 3 | `SYS-03` | Quản lý phiên & vô hiệu hóa tức thì | Kiểm tra `session_status` + `user_status` + `role_version` tại Backend trên mọi request; tự hết hạn sau 30 phút không hoạt động; khóa user / thu hồi role / đổi mật khẩu / đăng xuất thu hồi phiên ngay lập tức (`ADM-01`, `NFR-02`). |
+| 2 | `SYS-02` | Tính cờ quá hạn vận hành & thanh toán | Tính động theo đồng hồ hệ thống (`Asia/Ho_Chi_Minh`): vận tải/thuê xe quá giờ kết thúc mà chưa giao/trả bật cờ quá hạn (`TRN-05`, `RNT-04`); đơn chưa hủy có `current_date > due_date` và `remaining > 0` bật cờ quá hạn thanh toán (`PAY-04`). |
+| 3 | `SYS-03` | Quản lý phiên & vô hiệu hóa tức thì | Kiểm tra `sessions.revoked_at IS NULL`, `sessions.expires_at > now()` và `users.status == 'ACTIVE'` tại Backend trên mọi request; tự hết hạn sau 30 phút không hoạt động; khóa user / thu hồi role / đổi mật khẩu / đăng xuất thu hồi phiên ngay lập tức (`ADM-01`, `NFR-02`). |
 | 4 | `SYS-04` | Token tra cứu công khai & Rate Limiting | Sinh token ngẫu nhiên CSPRNG >= 128 bit, lưu hash trong DB, không ghi URL/log (`NFR-03`). Chặn tạm tra cứu sau 10 lần sai/IP/15 phút; chặn đăng nhập sai sau 5 lần/account/15 phút; chặn gửi yêu cầu mới sau 5 lần/IP/10 phút (`NFR-12`). |
-| 5 | `SYS-05` | Chống trùng lặp & Xử lý đồng thời | Middleware/Service kiểm tra `idempotency_key` (`PUB-02`, `SAL-06`, `WHS-02/03`, `PAY-02/03`) và DB transaction locking (`SELECT ... FOR UPDATE` + `version`) chống double-booking, tồn âm, thu vượt (`NFR-05`). |
+| 5 | `SYS-05` | Chống trùng lặp & Xử lý đồng thời | Middleware/Service kiểm tra `idempotency_records` (`PUB-02`, `SAL-06`, `WHS-02/03`, `PAY-02/03`) và DB transaction locking (`SELECT ... FOR UPDATE` + `version`) chống double-booking, tồn âm, thu vượt (`NFR-05`). |
 | 6 | `SYS-06` | Làm sạch nội dung & Bảo vệ File Upload | Sanitize HTML/script đầu vào và nội dung CMS (`NFR-12`); kiểm tra MIME/magic bytes (`PDF/JPG/PNG`) & dung lượng `<= 5MB` ở backend, đổi tên file lưu an toàn (`NFR-07`). |
-| 7 | `SYS-07` | Audit Log & Technical Logging | Ghi `audit_logs` bất biến kèm `before/after/actor/time/reason` cho mọi thay đổi quan trọng (`BR-17`); gắn `correlation_id` vào log kỹ thuật để tra lỗi, lọc bỏ password/token/secret (`NFR-08`). |
+| 7 | `SYS-07` | Audit Log & Technical Logging | Ghi `audit_log` bất biến kèm `before/after/actor/time/reason` cho mọi thay đổi quan trọng (`BR-17`); gắn `correlation_id` vào log kỹ thuật để tra lỗi, lọc bỏ password/token/secret (`NFR-08`). |
 | 8 | `SYS-08` | Sao lưu định kỳ & Health Check | Endpoint `/health` kiểm tra kết nối app/DB (`NFR-11`); script/cron sao lưu PostgreSQL + `data/uploads/` hằng ngày bảo đảm `RPO <= 24h`, `RTO <= 8h` (`NFR-09`). |
 
 ---

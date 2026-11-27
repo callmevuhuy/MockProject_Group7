@@ -7,13 +7,15 @@ Dự án **MockProject_Group7** triển khai theo chiến lược **2 Giai đo�
 ## Cấu trúc thư mục
 - `artifacts/` — Báo cáo kiểm thử, kết quả benchmark hiệu năng (`NFR-04`), kết quả eval AI Agent.
 - `backend/` — Backend API bằng Python (FastAPI, SQLAlchemy 2.0, Alembic, PostgreSQL).
-- `data/` — Tài liệu nghiệp vụ (`policies/`), dữ liệu UAT (`seed/`), vùng lưu tệp đính kèm (`uploads/`).
-- `docs/` — Toàn bộ tài liệu dự án phân loại theo nhóm (`00_Quy_Trinh`, `01_SRS`, `02_Design_ERD_SDS`, `03_Testing_UAT`, `04_Project_Management`, `05_Release_Manuals`, `99_Support_Documents`).
+- `data/` — Tài liệu nghiệp vụ (`policies/` cho Phần 2), dữ liệu UAT (`seed/`), vùng lưu tệp đính kèm (`uploads/`).
+- `docs/` — Toàn bộ tài liệu dự án phân loại theo nhóm ([`01_SRS/`](docs/01_SRS/), [`02_Design_ERD_SDS/`](docs/02_Design_ERD_SDS/), [`03_Testing_UAT/`](docs/03_Testing_UAT/), `05_Release_Manuals/`).
 - `frontend/` — Giao diện Web bằng React + TypeScript (Public Portal 390px+ & Internal Portal 1366x768).
-- `src/` — Lõi AI Agent bằng Python (12 modules, kích hoạt ở Phần 2).
+- `src/` — Lõi AI Agent bằng Python (12 modules placeholder, kích hoạt ở Phần 2).
 - `tests/` — Kiểm thử đa tầng (`unit/`, `integration/`, `e2e/`, `agent_eval/`).
+- [`AGENTS.md`](AGENTS.md) — Quy tắc kỹ thuật & quy trình làm việc cho Giai đoạn 1.
+- [`HANDOFF.md`](HANDOFF.md) — Trạng thái bàn giao hiện tại giữa các phiên làm việc.
 
-## Kiểm tra nhanh (Gate 0)
+## Kiểm tra nhanh
 ```bash
-pytest -q
+py -m pytest -q
 ```

@@ -1,8 +1,8 @@
 # Bước 2 — Đặc tả 40 User Stories, State Machines & Screens Flow
 
 - **Dự án**: `MockProject_Group7` — Hệ thống Quản lý Vận tải, Cho thuê xe & Kho bãi Trung chuyển
-- **Giai đoạn**: Phần 1 (Software Core) — Bước Lớn 2 (theo [Template2_RDS Document.docx](file:///D:/Ber/OJT-CPL/FinalProject/docs/99_Support_Documents/2_SWP391/Template2_RDS%20Document.docx) & `1_SWR302`)
-- **Tài liệu nguồn**: `docs/01_SRS/baseline/00_Overall_SRS.pdf` .. `08_Acceptance_and_Traceability.pdf`
+- **Giai đoạn**: Phần 1 (Software Core) — Đặc tả 40 User Stories, State Machines & Screens Flow
+- **Tài liệu nguồn**: [00_Overall_SRS.pdf](./baseline/00_Overall_SRS.pdf) .. [08_Acceptance_and_Traceability.pdf](./baseline/08_Acceptance_and_Traceability.pdf)
 
 ---
 
@@ -153,9 +153,9 @@ flowchart LR
 | Mã & Tên | User Story & Tiêu chí chấp nhận (Given–When–Then) | Flow / Ngoại lệ chính | `BR` / `NFR` & Tài liệu `ACTIVE` |
 |---|---|---|---|
 | **`ADM-01`** Đăng nhập & quản lý phiên *(Must)* | Là nhân viên, tôi muốn đăng nhập vào cổng nội bộ.<br>- Đúng user `ACTIVE` + mật khẩu (hashed) mới vào; sai trả thông báo chung. Sai 5 lần/15m khóa tạm 15m.<br>- Idle timeout **30 phút**; đăng xuất, khóa tài khoản, thu hồi role hoặc đặt lại mật khẩu làm mất hiệu lực phiên ngay ở request kế tiếp. | Không đăng ký nội bộ từ website; không dùng mật khẩu mặc định công khai. | `NFR-01`, `NFR-02`; `POL-ADM-001` |
-| **`ADM-02`** Quản lý tài khoản & phân quyền *(Must)* | Là `ADM`, tôi muốn tạo tài khoản, khóa/mở, reset mật khẩu và gán/thu hồi vai trò.<br>- Chặn khóa hoặc bỏ quyền `ADM` của tài khoản `ADM` hoạt động cuối cùng; không hard delete user đã có lịch sử.<br>- Chỉ có `ADM` không tự có quyền nghiệp vụ (`SAL/DSP/WHS/FIN`). | Mọi thay đổi quyền ghi `audit_logs`. | `BR-16`, `BR-17`, `NFR-01/02`; `POL-ADM-001` |
+| **`ADM-02`** Quản lý tài khoản & phân quyền *(Must)* | Là `ADM`, tôi muốn tạo tài khoản, khóa/mở, reset mật khẩu và gán/thu hồi vai trò.<br>- Chặn khóa hoặc bỏ quyền `ADM` của tài khoản `ADM` hoạt động cuối cùng; không hard delete user đã có lịch sử.<br>- Chỉ có `ADM` không tự có quyền nghiệp vụ (`SAL/DSP/WHS/FIN`). | Mọi thay đổi quyền ghi `audit_log`. | `BR-16`, `BR-17`, `NFR-01/02`; `POL-ADM-001` |
 | **`ADM-03`** Quản lý danh mục dùng chung *(Must)* | Là `ADM`, tôi muốn duy trì loại xe, đơn vị đếm hàng, thông tin kho/liên hệ.<br>- Danh mục ngừng dùng không cho chọn mới nhưng giữ snapshot/tên đúng ở hồ sơ lịch sử.<br>- Không đổi ý nghĩa đơn vị đã có giao dịch (`BR-10`); không vô hiệu 3 loại dịch vụ để né `Must`. | Thay đổi có kiểm quyền và audit. | `BR-10`, `BR-16`, `BR-17`; `POL-COM-003 v1.1` |
-| **`ADM-04`** Tra cứu lịch sử thao tác *(Must)* | Là `MGR`, tôi muốn xem `audit_logs` theo đối tượng, người, hành động, thời gian.<br>- Bao phủ các thao tác chốt báo giá/tạo đơn, phân lịch, giao nhận, nhập/xuất/điều chỉnh, thu/đảo, hủy, đổi quyền.<br>- Append-only (không UI/API sửa/xóa); không chứa password, secret, token tra cứu. | Phân biệt rõ Audit nghiệp vụ và Log kỹ thuật (`correlation_id`). | `BR-17`, `NFR-08`; `SOP-ADM-001 v1.1`, `TPL-ADM-001` |
+| **`ADM-04`** Tra cứu lịch sử thao tác *(Must)* | Là `MGR`, tôi muốn xem `audit_log` theo đối tượng, người, hành động, thời gian.<br>- Bao phủ các thao tác chốt báo giá/tạo đơn, phân lịch, giao nhận, nhập/xuất/điều chỉnh, thu/đảo, hủy, đổi quyền.<br>- Append-only (không UI/API sửa/xóa); không chứa password, secret, token tra cứu. | Phân biệt rõ Audit nghiệp vụ và Log kỹ thuật (`correlation_id`). | `BR-17`, `NFR-08`; `SOP-ADM-001 v1.1`, `TPL-ADM-001` |
 | **`ADM-05`** Xem dashboard vận hành & tài chính *(Must)* | Là `MGR`/nhân viên, tôi muốn xem tổng quan chỉ số theo quyền.<br>- `MGR` xem toàn công ty; vai trò khác chỉ thấy chỉ số & drill-down trong phạm vi quyền.<br>- Chỉ số tồn công việc/xe/lô/số dư là snapshot thời điểm xem; chỉ số phát sinh lọc đúng mốc ngày theo quy định; số trên card khớp danh sách chi tiết (không đếm đôi do nhiều dòng phí/giao dịch). | Không gọi giá trị đơn hoàn tất là lợi nhuận/doanh thu kế toán; không cộng tồn khác đơn vị. | `BR-06`, `BR-10`, `BR-13`; `POL-ADM-002` |
 | **`ADM-06`** Xuất danh sách báo cáo *(Should)* | Là `MGR`/nhân viên được cấp quyền, tôi muốn xuất CSV danh sách đơn, lịch xe, tồn hoặc công nợ theo bộ lọc.<br>- Không xuất token, mật khẩu hay trường ngoài quyền; chống CSV formula injection (escape tiền tố `=`, `+`, `-`, `@`). | Lỗi xuất không làm thay đổi dữ liệu nghiệp vụ; thao tác xuất có audit. | `BR-17`, `NFR-01`; `POL-ADM-002` |
 

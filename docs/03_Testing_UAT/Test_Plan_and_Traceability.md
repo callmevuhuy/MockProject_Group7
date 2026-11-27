@@ -1,15 +1,15 @@
 # Bước 4 — Kế hoạch Kiểm thử, Ma trận Truy vết & Đặc tả UAT (`Test_Plan_and_Traceability`)
 
 - **Dự án**: `MockProject_Group7` — Hệ thống Quản lý Vận tải, Cho thuê xe & Kho bãi Trung chuyển
-- **Giai đoạn**: Phần 1 (Software Core) — Bước Lớn 4 (trước khi thiết kế ERD & PostgreSQL)
-- **Tài liệu nguồn**: `docs/01_SRS/baseline/08_Acceptance_and_Traceability.pdf`, `docs/99_Support_Documents/1_SWT301/`, và các tài liệu Bước 1–3 (`01_Overview_and_Authorization.md`, `02_SRS_User_Stories_and_Flows.md`, `03_Business_Rules_and_NFR_Constraints.md`).
+- **Giai đoạn**: Phần 1 (Software Core) — Kế hoạch Kiểm thử & Ma trận Truy vết
+- **Tài liệu nguồn**: [08_Acceptance_and_Traceability.pdf](../01_SRS/baseline/08_Acceptance_and_Traceability.pdf), [01_Overview_and_Authorization.md](../01_SRS/01_Overview_and_Authorization.md), [02_SRS_User_Stories_and_Flows.md](../01_SRS/02_SRS_User_Stories_and_Flows.md), [03_Business_Rules_and_NFR_Constraints.md](../01_SRS/03_Business_Rules_and_NFR_Constraints.md), và [09_ERD_AND_DB_DESIGN.md](../02_Design_ERD_SDS/09_ERD_AND_DB_DESIGN.md).
 
 ---
 
-## 1. Chiến lược Kiểm thử Đa tầng (Theo `SWT301` & `SRS/08`)
+## 1. Chiến lược Kiểm thử Đa tầng (Theo `08_Acceptance_and_Traceability.pdf`)
 
-1. **Tầng 1 — Static Testing (`SWT3` & Linting)**:
-   - Walkthrough tài liệu SRS/RDS/ERD/SDS/Test Plan giữa các bước trước khi code (`Gate 1A`–`1D`, `Gate 2`).
+1. **Tầng 1 — Static Testing & Linting**:
+   - Walkthrough tài liệu SRS/ERD/SDS/Test Plan giữa các bước trước khi code.
    - Linter & Type check (`ruff`, Pydantic strict types, TypeScript `tsc -b`) trên code `backend/` và `frontend/`.
 2. **Tầng 2 — Unit Testing (`tests/unit/`)**:
    - Kiểm tra tách biệt logic tính tiền `VND` làm tròn (`BR-03/13`), hàm kiểm tra trùng khoảng `[start, end)` (`BR-07`), tính tồn kho từ chứng từ `POSTED` (`BR-11/12`), state machine transitions, chuẩn hóa SĐT & biển số xe.
@@ -25,46 +25,46 @@
 
 | Phân hệ | Story | Ưu tiên | `BR` liên quan | `NFR` liên quan | `E2E` | `NEG` Controls | Tài liệu `ACTIVE` | Nhóm thực thể DB đích |
 |---|---|---|---|---|---|---|---|---|
-| **PUB** | `PUB-01` | Must | `BR-18` | `NFR-06`, `NFR-12` | `E2E-01`, `E2E-02` | `NEG-23` | `ORG-COM-001`, `GUIDE-PUB-001`, `FAQ-PUB-001` | `public_contents` |
-| **PUB** | `PUB-02` | Must | `BR-01`, `BR-02` | `NFR-05`, `NFR-12` | `E2E-01`, `E2E-02` | `NEG-01` | `POL-PUB-001`, `POL-COM-001` | `service_requests` |
-| **PUB** | `PUB-03` | Must | `BR-01` | `NFR-03`, `NFR-05` | `E2E-01`, `E2E-02` | `NEG-01` | `POL-PUB-001` | `service_requests` |
-| **PUB** | `PUB-04` | Must | `BR-05`, `BR-18` | `NFR-03` | `E2E-01` | `NEG-02` | `POL-PUB-002`, `POL-COM-001` | `service_requests`, `service_orders`, `public_lookup_attempts` |
-| **PUB** | `PUB-05` | Must | `BR-17` | `NFR-01`, `NFR-12` | — | `NEG-23` | `GUIDE-PUB-001`, `FAQ-PUB-001` | `public_contents`, `audit_logs` |
-| **SAL** | `SAL-01` | Must | `BR-01`, `BR-16`, `BR-17` | `NFR-01`, `NFR-06` | `E2E-01` | `NEG-03` | `SOP-SAL-001` | `customers`, `audit_logs` |
-| **SAL** | `SAL-02` | Must | `BR-01`, `BR-02`, `BR-17` | `NFR-03`, `NFR-06` | `E2E-01..03` | `NEG-02` | `SOP-SAL-001`, `TPL-SAL-002` | `service_requests`, `customers`, `audit_logs` |
-| **SAL** | `SAL-03` | Must | `BR-17`, `BR-18` | `NFR-01` | `E2E-01` | `NEG-24` | `SOP-SAL-001`, `TPL-SAL-002` | `service_requests`, `request_interactions`, `audit_logs` |
+| **PUB** | `PUB-01` | Must | `BR-18` | `NFR-06`, `NFR-12` | `E2E-01`, `E2E-02` | `NEG-23` | `ORG-COM-001`, `GUIDE-PUB-001`, `FAQ-PUB-001` | `cms_pages`, `company_contacts`, `warehouse_info` |
+| **PUB** | `PUB-02` | Must | `BR-01`, `BR-02` | `NFR-05`, `NFR-12` | `E2E-01`, `E2E-02` | `NEG-01` | `POL-PUB-001`, `POL-COM-001` | `service_requests`, `request_*_details`, `request_warehouse_lines`, `public_rate_limits`, `idempotency_records` |
+| **PUB** | `PUB-03` | Must | `BR-01` | `NFR-03`, `NFR-05` | `E2E-01`, `E2E-02` | `NEG-01` | `POL-PUB-001` | `service_requests`, `request_tokens` |
+| **PUB** | `PUB-04` | Must | `BR-05`, `BR-18` | `NFR-03` | `E2E-01` | `NEG-02` | `POL-PUB-002`, `POL-COM-001` | `service_requests`, `request_tokens`, `service_orders`, `public_rate_limits` |
+| **PUB** | `PUB-05` | Must | `BR-17` | `NFR-01`, `NFR-12` | — | `NEG-23` | `GUIDE-PUB-001`, `FAQ-PUB-001` | `cms_pages`, `cms_page_revisions`, `company_contacts`, `audit_log` |
+| **SAL** | `SAL-01` | Must | `BR-01`, `BR-16`, `BR-17` | `NFR-01`, `NFR-06` | `E2E-01` | `NEG-03` | `SOP-SAL-001` | `customers`, `audit_log` |
+| **SAL** | `SAL-02` | Must | `BR-01`, `BR-02`, `BR-17` | `NFR-03`, `NFR-06` | `E2E-01..03` | `NEG-02` | `SOP-SAL-001`, `TPL-SAL-002` | `service_requests`, `request_clarifications`, `request_tokens`, `customers`, `audit_log` |
+| **SAL** | `SAL-03` | Must | `BR-17`, `BR-18` | `NFR-01` | `E2E-01` | `NEG-24` | `SOP-SAL-001`, `TPL-SAL-002` | `service_requests`, `communication_logs`, `audit_log` |
 | **SAL** | `SAL-04` | Must | `BR-03`, `BR-04` | `NFR-01`, `NFR-10` | `E2E-01..03` | `NEG-04` | `POL-SAL-001`, `TPL-SAL-001` | `quotes`, `quote_lines` |
-| **SAL** | `SAL-05` | Must | `BR-03`, `BR-04`, `BR-17` | `NFR-01`, `NFR-07` | `E2E-01`, `E2E-02` | `NEG-04` | `POL-SAL-001`, `TPL-SAL-001` | `quotes`, `evidence_files`, `audit_logs` |
-| **SAL** | `SAL-06` | Must | `BR-04`, `BR-05`, `BR-17` | `NFR-05` | `E2E-01..03` | `NEG-05` | `POL-SAL-001`, `SOP-SAL-001` | `quotes`, `service_requests`, `service_orders`, `transport_trips`/`rental_records`/`warehouse_lots` |
-| **SAL** | `SAL-07` | Must | `BR-06`, `BR-17` | `NFR-01`, `NFR-06` | `E2E-01..03` | `NEG-24` | `POL-SAL-002`, `TPL-SAL-002` | `service_orders`, `audit_logs` |
-| **SAL** | `SAL-08` | Must | `BR-13`, `BR-17` | `NFR-05`, `NFR-07` | `E2E-02` | `NEG-15`, `NEG-16` | `POL-SAL-002` | `surcharges`, `evidence_files`, `audit_logs` |
-| **SAL** | `SAL-09` | Must | `BR-13`, `BR-15`, `BR-17` | `NFR-01` | — | `NEG-19` | `POL-SAL-002`, `SOP-SAL-001` | `service_orders`, `resource_bookings`, `audit_logs` |
-| **TRN** | `TRN-01` | Must | `BR-08`, `BR-16`, `BR-17` | `NFR-01` | `E2E-01`, `E2E-02` | `NEG-07`, `NEG-08` | `SOP-TRN-001` | `vehicles`, `drivers`, `audit_logs` |
-| **TRN** | `TRN-02` | Must | `BR-07`, `BR-08`, `BR-17` | `NFR-05`, `NFR-06` | `E2E-01`, `E2E-03` | `NEG-06`, `NEG-07`, `NEG-08` | `POL-TRN-001 v2.0`, `SOP-TRN-001` | `transport_trips`, `resource_bookings` |
-| **TRN** | `TRN-03` | Must | `BR-08`, `BR-09`, `BR-18` | `NFR-01` | `E2E-01`, `E2E-03` | `NEG-06`, `NEG-09` | `POL-TRN-001 v2.0`, `TPL-TRN-001` | `transport_trips`, `service_orders`, `resource_bookings` |
-| **TRN** | `TRN-04` | Must | `BR-06`, `BR-09`, `BR-17` | `NFR-05`, `NFR-07` | `E2E-01`, `E2E-03` | `NEG-09` | `POL-TRN-001 v2.0`, `TPL-TRN-001` | `transport_trips`, `evidence_files`, `resource_bookings` |
-| **TRN** | `TRN-05` | Must | `BR-09`, `BR-17` | `NFR-01` | — | `NEG-10` | `POL-TRN-001 v2.0`, `TPL-TRN-001` | `trip_incidents`, `resource_bookings` |
-| **RNT** | `RNT-01` | Must | `BR-07`, `BR-08`, `BR-17` | `NFR-05`, `NFR-06` | `E2E-02` | `NEG-06`, `NEG-07` | `POL-RNT-001`, `SOP-RNT-001` | `rental_records`, `resource_bookings` |
-| **RNT** | `RNT-02` | Must | `BR-07`, `BR-08`, `BR-17` | `NFR-01` | `E2E-02` | `NEG-08` | `POL-RNT-001`, `SOP-RNT-001` | `rental_records`, `resource_bookings`, `audit_logs` |
-| **RNT** | `RNT-03` | Must | `BR-09`, `BR-17` | `NFR-05`, `NFR-07` | `E2E-02` | `NEG-06`, `NEG-11` | `POL-RNT-001`, `TPL-RNT-001` | `rental_records`, `evidence_files`, `resource_bookings` |
-| **RNT** | `RNT-04` | Must | `BR-09`, `BR-17` | `NFR-07` | `E2E-02` | `NEG-10`, `NEG-11` | `POL-RNT-001`, `TPL-RNT-001` | `rental_records`, `evidence_files`, `resource_bookings` |
-| **RNT** | `RNT-05` | Must | `BR-06`, `BR-13` | `NFR-01` | `E2E-02` | `NEG-11` | `POL-RNT-001`, `SOP-RNT-001` | `rental_records`, `service_orders`, `surcharges` |
+| **SAL** | `SAL-05` | Must | `BR-03`, `BR-04`, `BR-17` | `NFR-01`, `NFR-07` | `E2E-01`, `E2E-02` | `NEG-04` | `POL-SAL-001`, `TPL-SAL-001` | `quotes`, `quote_responses`, `attachments`, `audit_log` |
+| **SAL** | `SAL-06` | Must | `BR-04`, `BR-05`, `BR-17` | `NFR-05` | `E2E-01..03` | `NEG-05` | `POL-SAL-001`, `SOP-SAL-001` | `quotes`, `service_requests`, `service_orders`, `transport_trips`/`rental_records`/`warehouse_lots`, `idempotency_records` |
+| **SAL** | `SAL-07` | Must | `BR-06`, `BR-17` | `NFR-01`, `NFR-06` | `E2E-01..03` | `NEG-24` | `POL-SAL-002`, `TPL-SAL-002` | `service_orders`, `communication_logs`, `audit_log` |
+| **SAL** | `SAL-08` | Must | `BR-13`, `BR-17` | `NFR-05`, `NFR-07` | `E2E-02` | `NEG-15`, `NEG-16` | `POL-SAL-002` | `surcharges`, `attachments`, `audit_log`, `idempotency_records` |
+| **SAL** | `SAL-09` | Must | `BR-13`, `BR-15`, `BR-17` | `NFR-01` | — | `NEG-19` | `POL-SAL-002`, `SOP-SAL-001` | `service_orders`, `cancel_requests`, `resource_bookings`, `audit_log` |
+| **TRN** | `TRN-01` | Must | `BR-08`, `BR-16`, `BR-17` | `NFR-01` | `E2E-01`, `E2E-02` | `NEG-07`, `NEG-08` | `SOP-TRN-001` | `vehicles`, `drivers`, `audit_log` |
+| **TRN** | `TRN-02` | Must | `BR-07`, `BR-08`, `BR-17` | `NFR-05`, `NFR-06` | `E2E-01`, `E2E-03` | `NEG-06`, `NEG-07`, `NEG-08` | `POL-TRN-001 v2.0`, `SOP-TRN-001` | `transport_trips`, `resource_bookings`, `idempotency_records` |
+| **TRN** | `TRN-03` | Must | `BR-08`, `BR-09`, `BR-18` | `NFR-01` | `E2E-01`, `E2E-03` | `NEG-06`, `NEG-09` | `POL-TRN-001 v2.0`, `TPL-TRN-001` | `transport_trips`, `trip_milestones`, `service_orders`, `resource_bookings` |
+| **TRN** | `TRN-04` | Must | `BR-06`, `BR-09`, `BR-17` | `NFR-05`, `NFR-07` | `E2E-01`, `E2E-03` | `NEG-09` | `POL-TRN-001 v2.0`, `TPL-TRN-001` | `transport_trips`, `trip_milestones`, `attachments`, `resource_bookings`, `idempotency_records` |
+| **TRN** | `TRN-05` | Must | `BR-09`, `BR-17` | `NFR-01` | — | `NEG-10` | `POL-TRN-001 v2.0`, `TPL-TRN-001` | `incidents`, `transport_trips`, `resource_bookings` |
+| **RNT** | `RNT-01` | Must | `BR-07`, `BR-08`, `BR-17` | `NFR-05`, `NFR-06` | `E2E-02` | `NEG-06`, `NEG-07` | `POL-RNT-001`, `SOP-RNT-001` | `rental_records`, `resource_bookings`, `idempotency_records` |
+| **RNT** | `RNT-02` | Must | `BR-07`, `BR-08`, `BR-17` | `NFR-01` | `E2E-02` | `NEG-08` | `POL-RNT-001`, `SOP-RNT-001` | `rental_records`, `resource_bookings`, `audit_log` |
+| **RNT** | `RNT-03` | Must | `BR-09`, `BR-17` | `NFR-05`, `NFR-07` | `E2E-02` | `NEG-06`, `NEG-11` | `POL-RNT-001`, `TPL-RNT-001` | `rental_records`, `handover_reports`, `handover_report_notes`, `attachments`, `resource_bookings`, `idempotency_records` |
+| **RNT** | `RNT-04` | Must | `BR-09`, `BR-17` | `NFR-07` | `E2E-02` | `NEG-10`, `NEG-11` | `POL-RNT-001`, `TPL-RNT-001` | `rental_records`, `handover_reports`, `attachments`, `resource_bookings`, `idempotency_records` |
+| **RNT** | `RNT-05` | Must | `BR-06`, `BR-13` | `NFR-01` | `E2E-02` | `NEG-11` | `POL-RNT-001`, `SOP-RNT-001` | `rental_records`, `handover_reports`, `service_orders`, `surcharges` |
 | **WHS** | `WHS-01` | Must | `BR-05`, `BR-10` | `NFR-01` | `E2E-03` | `NEG-14` | `POL-WHS-001`, `SOP-WHS-001 v1.1` | `warehouse_lots`, `lot_lines` |
-| **WHS** | `WHS-02` | Must | `BR-10`, `BR-11`, `BR-17` | `NFR-05` | `E2E-03` | `NEG-12` | `POL-WHS-002`, `TPL-WHS-001` | `warehouse_documents`, `warehouse_document_lines` |
-| **WHS** | `WHS-03` | Must | `BR-10`, `BR-11`, `BR-17` | `NFR-05` | `E2E-03` | `NEG-12` | `POL-WHS-002`, `TPL-WHS-001` | `warehouse_documents`, `warehouse_document_lines` |
-| **WHS** | `WHS-04` | Must | `BR-10`, `BR-18` | `NFR-01`, `NFR-06` | `E2E-03` | `NEG-14` | `POL-WHS-001`, `SOP-WHS-001 v1.1` | `warehouse_documents`, `service_orders` |
-| **WHS** | `WHS-05` | Must | `BR-12`, `BR-17` | `NFR-05` | — | `NEG-13` | `POL-WHS-002`, `TPL-WHS-001` | `warehouse_documents`, `warehouse_document_lines`, `audit_logs` |
-| **WHS** | `WHS-06` | Must | `BR-06`, `BR-11`, `BR-17` | `NFR-01` | `E2E-03` | `NEG-15` | `POL-WHS-001`, `SOP-WHS-001 v1.1` | `warehouse_lots`, `service_orders`, `warehouse_documents` |
+| **WHS** | `WHS-02` | Must | `BR-10`, `BR-11`, `BR-17` | `NFR-05` | `E2E-03` | `NEG-12` | `POL-WHS-002`, `TPL-WHS-001` | `warehouse_documents`, `warehouse_document_lines`, `lot_lines`, `idempotency_records` |
+| **WHS** | `WHS-03` | Must | `BR-10`, `BR-11`, `BR-17` | `NFR-05` | `E2E-03` | `NEG-12` | `POL-WHS-002`, `TPL-WHS-001` | `warehouse_documents`, `warehouse_document_lines`, `lot_lines`, `idempotency_records` |
+| **WHS** | `WHS-04` | Must | `BR-10`, `BR-18` | `NFR-01`, `NFR-06` | `E2E-03` | `NEG-14` | `POL-WHS-001`, `SOP-WHS-001 v1.1` | `warehouse_lots`, `lot_lines`, `warehouse_documents`, `service_orders` |
+| **WHS** | `WHS-05` | Must | `BR-12`, `BR-17` | `NFR-05` | — | `NEG-13` | `POL-WHS-002`, `TPL-WHS-001` | `adjustment_requests`, `warehouse_documents`, `warehouse_document_lines`, `audit_log`, `idempotency_records` |
+| **WHS** | `WHS-06` | Must | `BR-06`, `BR-11`, `BR-17` | `NFR-01` | `E2E-03` | `NEG-15` | `POL-WHS-001`, `SOP-WHS-001 v1.1` | `warehouse_lots`, `service_orders`, `warehouse_documents`, `adjustment_requests` |
 | **PAY** | `PAY-01` | Must | `BR-03`, `BR-06`, `BR-13` | `NFR-01` | `E2E-01..03` | `NEG-16` | `POL-PAY-001`, `SOP-PAY-001` | `service_orders`, `surcharges`, `payments` |
-| **PAY** | `PAY-02` | Must | `BR-13`, `BR-14`, `BR-17` | `NFR-05` | `E2E-01..03` | `NEG-17` | `POL-PAY-001`, `TPL-PAY-001` | `payments`, `service_orders` |
-| **PAY** | `PAY-03` | Must | `BR-06`, `BR-14`, `BR-17` | `NFR-05` | — | `NEG-18` | `SOP-PAY-001`, `TPL-PAY-001` | `payments`, `audit_logs` |
-| **PAY** | `PAY-04` | Must | `BR-13`, `BR-17` | `NFR-06` | `E2E-01`, `E2E-02` | `NEG-20` | `POL-PAY-001`, `POL-ADM-002` | `service_orders`, `payments`, `audit_logs` |
-| **ADM** | `ADM-01` | Must | `BR-17` | `NFR-01`, `NFR-02` | `E2E-01..03` | `NEG-22` | `POL-ADM-001` | `users`, `user_sessions` |
-| **ADM** | `ADM-02` | Must | `BR-16`, `BR-17` | `NFR-01`, `NFR-02` | `E2E-01..03` | `NEG-21`, `NEG-22` | `POL-ADM-001` | `users`, `roles`, `user_roles`, `user_sessions`, `audit_logs` |
-| **ADM** | `ADM-03` | Must | `BR-10`, `BR-16`, `BR-17` | `NFR-01` | — | `NEG-14` | `POL-COM-003 v1.1` | `master_categories`, `audit_logs` |
-| **ADM** | `ADM-04` | Must | `BR-17`, `BR-18` | `NFR-01`, `NFR-08` | `E2E-01..03` | `NEG-21`, `NEG-24` | `SOP-ADM-001 v1.1`, `TPL-ADM-001` | `audit_logs` |
-| **ADM** | `ADM-05` | Must | `BR-06`, `BR-10`, `BR-13` | `NFR-04`, `NFR-06` | `E2E-01..03` | `NEG-20` | `POL-ADM-002` | Tổng hợp đọc trên `service_orders`, `resource_bookings`, `warehouse_lots`, `payments` |
-| **ADM** | `ADM-06` | Should | `BR-10`, `BR-13`, `BR-17`, `BR-18` | `NFR-01` | — | — | `POL-ADM-002` | Tổng hợp CSV theo quyền & bộ lọc + `audit_logs` |
+| **PAY** | `PAY-02` | Must | `BR-13`, `BR-14`, `BR-17` | `NFR-05` | `E2E-01..03` | `NEG-17` | `POL-PAY-001`, `TPL-PAY-001` | `payments`, `service_orders`, `idempotency_records` |
+| **PAY** | `PAY-03` | Must | `BR-06`, `BR-14`, `BR-17` | `NFR-05` | — | `NEG-18` | `SOP-PAY-001`, `TPL-PAY-001` | `payments`, `audit_log`, `idempotency_records` |
+| **PAY** | `PAY-04` | Must | `BR-13`, `BR-17` | `NFR-06` | `E2E-01`, `E2E-02` | `NEG-20` | `POL-PAY-001`, `POL-ADM-002` | `service_orders`, `payments`, `audit_log` |
+| **ADM** | `ADM-01` | Must | `BR-17` | `NFR-01`, `NFR-02` | `E2E-01..03` | `NEG-22` | `POL-ADM-001` | `users`, `sessions`, `login_attempts` |
+| **ADM** | `ADM-02` | Must | `BR-16`, `BR-17` | `NFR-01`, `NFR-02` | `E2E-01..03` | `NEG-21`, `NEG-22` | `POL-ADM-001` | `users`, `roles`, `user_roles`, `sessions`, `audit_log` |
+| **ADM** | `ADM-03` | Must | `BR-10`, `BR-16`, `BR-17` | `NFR-01` | — | `NEG-14` | `POL-COM-003 v1.1` | `catalog_vehicle_types`, `catalog_units`, `warehouse_info`, `company_contacts`, `audit_log` |
+| **ADM** | `ADM-04` | Must | `BR-17`, `BR-18` | `NFR-01`, `NFR-08` | `E2E-01..03` | `NEG-21`, `NEG-24` | `SOP-ADM-001 v1.1`, `TPL-ADM-001` | `audit_log` |
+| **ADM** | `ADM-05` | Must | `BR-06`, `BR-10`, `BR-13` | `NFR-04`, `NFR-06` | `E2E-01..03` | `NEG-20` | `POL-ADM-002` | Tổng hợp đọc trên `service_requests`, `service_orders`, `resource_bookings`, `vehicles`, `warehouse_lots`, `lot_lines`, `payments` |
+| **ADM** | `ADM-06` | Should | `BR-10`, `BR-13`, `BR-17`, `BR-18` | `NFR-01` | — | — | `POL-ADM-002` | Tổng hợp CSV theo quyền & bộ lọc + `audit_log` |
 
 ---
 
@@ -114,7 +114,7 @@
 | **`NEG-21`** | Truy cập API sai vai trò, sửa ID đối tượng để đọc/ghi trái quyền (IDOR) đều bị chặn; `ADM` đơn vai trò không có quyền thu tiền/xuất kho. | `ADM-02`, `NFR-01` |
 | **`NEG-22`** | Khóa tài khoản, thu hồi vai trò, đặt lại mật khẩu làm phiên mất quyền ngay; chặn khóa tài khoản `ADM` hoạt động cuối cùng. | `ADM-01/02`, `NFR-02` |
 | **`NEG-23`** | Nội dung `DRAFT`/`HIDDEN` không lộ công khai; input script XSS không thực thi; file sai định dạng hoặc quá `5 MB` bị chặn, tải file trái quyền bị chặn. | `PUB-01/05`, `NFR-07/12` |
-| **`NEG-24`** | Xem `audit_logs` đổi giá/lịch/quyền/chứng từ; không cho sửa/xóa audit; 2 người sửa cùng hồ sơ không âm thầm ghi đè mất thay đổi trước. | `SAL-03/07`, `ADM-04`, `BR-17` |
+| **`NEG-24`** | Xem `audit_log` đổi giá/lịch/quyền/chứng từ; không cho sửa audit; hai người sửa một hồ sơ không âm thầm mất thay đổi của người trước. | `SAL-03/07`, `ADM-04`, `BR-17` |
 
 ---
 
@@ -158,4 +158,4 @@
 
 - [x] **40/40 User Stories** đã được truy vết đủ tới `BR-01..18`, `NFR-01..12`, `E2E-01..03`, `NEG-01..24`, tài liệu `ACTIVE`, và bảng DB đích.
 - [x] Toàn bộ **3 E2E**, **24 NEG**, kỹ thuật biên **`SWT4`**, và **bộ dữ liệu UAT tối thiểu** đã chốt làm đầu vào trực tiếp cho PostgreSQL Schema, Constraints & Seed Scripts.
-- [x] **Sẵn sàng chuyển sang Thiết kế ERD & Database PostgreSQL** (`docs/02_Design_ERD_SDS/01_ERD_and_PostgreSQL_Schema.md`).
+- [x] **Sẵn sàng triển khai từ Thiết kế ERD & Database PostgreSQL** ([09_ERD_AND_DB_DESIGN.md](../02_Design_ERD_SDS/09_ERD_AND_DB_DESIGN.md)).

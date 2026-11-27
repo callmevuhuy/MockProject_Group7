@@ -18,13 +18,9 @@ def test_required_directories_exist() -> None:
         "data/policies",
         "data/seed",
         "data/uploads",
-        "docs/00_Quy_Trinh",
         "docs/01_SRS/baseline",
         "docs/02_Design_ERD_SDS",
         "docs/03_Testing_UAT",
-        "docs/04_Project_Management",
-        "docs/05_Release_Manuals",
-        "docs/99_Support_Documents",
         "frontend/src/portals/public",
         "frontend/src/portals/internal",
         "src",
@@ -37,14 +33,15 @@ def test_required_directories_exist() -> None:
         assert (ROOT / rel).is_dir(), f"Missing directory: {rel}"
 
 
-def test_srs_baseline_pdfs_moved_into_docs() -> None:
+def test_srs_baseline_pdfs_and_erd_exist() -> None:
     srs_dir = ROOT / "docs/01_SRS/baseline"
     pdfs = sorted(p.name for p in srs_dir.glob("*.pdf"))
     assert len(pdfs) == 9
     assert "00_Overall_SRS.pdf" in pdfs
     assert "08_Acceptance_and_Traceability.pdf" in pdfs
+    assert (ROOT / "docs/02_Design_ERD_SDS/09_ERD_AND_DB_DESIGN.md").is_file()
     assert not (ROOT / "SRS").exists()
-    assert not (ROOT / "Support Documents").exists()
+    assert not (ROOT / "docs/99_Support_Documents").exists()
 
 
 def test_src_agent_modules_match_reference_architecture() -> None:
